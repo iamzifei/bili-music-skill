@@ -1,0 +1,6 @@
+# Long-lived sources synced by refresh.sh — one per line.
+# Accepts: favorites URL / favorites id / collection URL / series URL / BV id.
+# Blank lines and lines starting with # are ignored.
+# Copy this file to sources.txt and put your own links in it.
+
+# https://space.bilibili.com/<your-mid>/favlist?fid=<your-fid>
