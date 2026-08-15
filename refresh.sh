@@ -75,7 +75,10 @@ echo
 failed=0
 for source in "${sources[@]}"; do
     echo "=== ${source}"
-    if bilimusic sync "${source}" --target "${TARGET}" "${SYNC_FLAGS[@]}" \
+    # The `[@]+...` guard keeps this working under bash 3.2 (macOS `/bin/sh`),
+    # where expanding an empty array with `set -u` is treated as unbound.
+    if bilimusic sync "${source}" --target "${TARGET}" \
+            ${SYNC_FLAGS[@]+"${SYNC_FLAGS[@]}"} \
             2>&1 | tee -a "${LOG_FILE}"; then
         :
     else
